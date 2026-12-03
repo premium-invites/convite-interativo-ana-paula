@@ -1,4 +1,4 @@
--- PREMIUM INVITES v1.5 — LINK EXCLUSIVO PARA PAINEL SEM E-MAIL/SENHA.
+-- PREMIUM INVITES v1.6 — LINK EXCLUSIVO PARA PAINEL SEM E-MAIL/SENHA.
 -- EDITE APENAS as DUAS linhas em parametros (evento_id e repositorio).
 -- ATENÇÃO: executar novamente revoga o link anterior (gera nova chave).
 -- Guarde o link retornado e envie SOMENTE à cliente. Não adicione ao site público.

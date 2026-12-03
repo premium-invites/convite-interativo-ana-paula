@@ -1,4 +1,4 @@
-# RSVP v1.5 — Segurança, privacidade e limites
+# RSVP v1.6 — Segurança, privacidade e limites
 
 ## Convidados
 - A cada navegador/evento é criado um token aleatório de 256 bits guardado localmente. O banco salva somente SHA-256(eventoId + ':' + token).
@@ -14,8 +14,8 @@
 ## Notificações de e-mail
 - A configuração `ativo` e o destinatário estão na tabela `public.rsvp_email_config` protegida por RLS. Ninguém pode habilitar e-mails via `config.js` público.
 - Secrets de envio `RESEND_API_KEY` e `RSVP_EMAIL_FROM` ficam no Supabase Edge Functions; o remetente exige domínio verificado no provedor.
-- Uma nova inscrição ou alteração efetiva tenta enviar e-mail à cliente (quando habilitado), opcionalmente com a lista atualizada em CSV. O provedor pode ter custos, limites de taxa e falhas: confira logs. As confirmações não falham por erros no e-mail.
-- CSV e e-mail contêm dados pessoais. Tenha autorização adequada, evite encaminhar listas e estabeleça retenção/exclusão.
+- Uma nova inscrição ou alteração efetiva tenta enviar e-mail à cliente (quando habilitado), opcionalmente com a lista atualizada em Excel (.xlsx). O provedor pode ter custos, limites de taxa e falhas: confira logs. As confirmações não falham por erros no e-mail.
+- Excel, CSV e e-mail contêm dados pessoais. Tenha autorização adequada, evite encaminhar listas e estabeleça retenção/exclusão.
 - O anexo automático tem limite de 5.000 inscrições; acima disso, a mensagem avisa para usar o painel.
 
 ## Banco e funções

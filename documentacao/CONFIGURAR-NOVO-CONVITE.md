@@ -1,4 +1,4 @@
-# Novo convite a partir do Master Premium Invites v1.5
+# Novo convite a partir do Master Premium Invites v1.6
 
 1. Faça uma **cópia** do ZIP Master. Não edite a versão original.
 2. Prepare as imagens (nomes em `assets/`): `carta.webp`, `principal.webp`, `manual.webp`, `dresscode.webp`, `presentes.webp`, `info.webp`, `preview-whatsapp.jpg` (1200x630 JPEG). Opcional: `video.mp4`, `musica.mp3` (MP3 real).

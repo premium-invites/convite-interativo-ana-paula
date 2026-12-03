@@ -1,4 +1,4 @@
-# Guia principal de novos convites — v1.5
+# Guia principal de novos convites — v1.6
 
 Consulte **`CONFIGURAR-NOVO-CONVITE.md`** para o fluxo de novos clientes.
 

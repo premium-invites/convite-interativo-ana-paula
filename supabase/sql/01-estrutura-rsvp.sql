@@ -1,4 +1,4 @@
--- PREMIUM INVITES STUDIO • RSVP v1.5
+-- PREMIUM INVITES STUDIO • RSVP v1.6
 -- Executar UMA VEZ no SQL Editor do projeto Supabase existente.
 -- Não modifica tabelas de álbum (fotos), buckets ou políticas anteriores.
 
@@ -119,7 +119,8 @@ create table if not exists public.rsvp_email_config (
   ativo boolean not null default false,
   destinatario text,
   nome_evento text not null default '',
-  anexar_lista_csv boolean not null default true,
+  anexar_lista_excel boolean not null default true,
+  anexar_lista_csv boolean not null default true, -- legado v1.5, apenas compatibilidade
   atualizado_em timestamptz not null default now(),
   constraint rsvp_email_destino_valido check (
     destinatario is null or (
@@ -130,6 +131,9 @@ create table if not exists public.rsvp_email_config (
   ),
   constraint rsvp_email_ativo_com_destino check (not ativo or destinatario is not null)
 );
+-- Compatibilidade ao atualizar um banco que já utilizava a v1.5:
+alter table public.rsvp_email_config add column if not exists anexar_lista_excel boolean not null default true;
+-- Para bancos existentes migrados da v1.5, execute uma única vez o SQL 05.
 alter table public.rsvp_email_config enable row level security;
 revoke all on table public.rsvp_email_config from public, anon, authenticated;
 grant select on table public.rsvp_email_config to service_role;

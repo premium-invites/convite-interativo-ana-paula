@@ -1,4 +1,4 @@
-# Instalação RSVP v1.5 — acompanhantes, painel privado e e-mail opcional
+# Instalação RSVP v1.6 — acompanhantes, painel privado e e-mail opcional
 
 **Projeto preparado para reuso.** Cada convite tem seu `eventoId`, mas reaproveita o mesmo projeto Supabase, buckets e uma Edge Function `rsvp` compartilhada.
 
@@ -18,19 +18,19 @@
 8. No painel, veja as confirmações, acompanhantes, totais e exporte Excel ou CSV. O link funciona como credencial: qualquer pessoa que o obtenha consegue consultar os nomes. Não divulgue no convite público.
 
 ## 3. Notificações opcionais por e-mail (ativar quando a cliente solicitar)
-Este recurso envia uma mensagem ao registrar ou modificar uma confirmação. **Quando `v_csv = true`, anexa a lista completa atualizada em CSV**, adequada para abrir no Excel. Não substitui o painel Excel `.xlsx`.
+Este recurso envia uma mensagem ao registrar ou modificar uma confirmação. **Quando `v_excel = true`, anexa a lista completa atualizada em Excel (.xlsx)**, adequada para abrir no Excel. O mesmo padrão visual também é usado no download do painel.
 
 1. Cadastre-se em um provedor de envio de e-mail como [Resend](https://resend.com/), verifique seu domínio remetente e crie uma API key. Pode haver limites/cobranças do serviço.
 2. No Supabase **Edge Functions → Secrets**, crie:
    - `RESEND_API_KEY` = API key privada do provedor;
    - `RSVP_EMAIL_FROM` = remetente do domínio verificado, ex.: `Premium Invites <convites@seudominio.com>`.
-3. Abra `supabase/sql/03-configurar-notificacoes-email.sql`. Troque `v_evento`, `v_nome`, `v_destino` e `v_ativo` **true/false**. Deixe `v_csv: true` para receber a lista em anexo.
+3. Abra `supabase/sql/03-configurar-notificacoes-email.sql`. Troque `v_evento`, `v_nome`, `v_destino` e `v_ativo` **true/false**. Deixe `v_excel := true` para receber a lista em anexo.
 4. Execute o SQL. Quando `v_ativo=false`, o backend não envia nenhum e-mail. Quando `true`, cada novo registro/alteração **diferente da anterior** gera uma tentativa de envio em segundo plano.
 5. Faça uma confirmação fictícia, verifique o recebimento, a caixa de spam e os logs da Edge Function. Sem as secrets, nenhum e-mail é enviado mesmo que `v_ativo=true`. O registro dos convidados continua funcionando caso o provedor de e-mail falhe.
 
 **Privacidade:** o e-mail e a lista de convidados ficam no banco e só são usados pela função do servidor. `config.js` contém apenas a chave publicável do Supabase. A lista por e-mail pode ser encaminhada; confirme que a responsável pelo evento concorda com esse tratamento dos dados.
 
-**Observação:** até 5.000 registros podem compor o CSV automático. Listas maiores continuam acessíveis pelo painel, mas o e-mail é enviado sem CSV. O painel tem seu próprio limite de exportação.
+**Observação:** até 5.000 registros podem compor o Excel automático. Listas maiores continuam acessíveis pelo painel, mas o e-mail é enviado sem Excel (.xlsx). O painel tem seu próprio limite de exportação.
 
 ## 4. Verificações
 - Enviar "Sim" com 0, 1 e 20 acompanhantes (total 1, 2 e 21).
