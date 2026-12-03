@@ -11,7 +11,7 @@
 --
 DO $album_premium$
 DECLARE
-  v_evento text := 'cliente-exemplo-2027'; -- <<<<<<<<<<<<<<<< EDITE SÓ AQUI
+  v_evento text := 'ana-paula-13-03-2027'; -- <<<<<<<<<<<<<<<< EDITE SÓ AQUI
   v_nome text;
 BEGIN
   IF v_evento !~ '^[a-z0-9]+(-[a-z0-9]+)*$' OR length(v_evento) > 35 THEN
