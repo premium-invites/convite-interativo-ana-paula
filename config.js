@@ -27,7 +27,7 @@ window.CONFIG = {
     numero: "+5522992791114", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
     mensagem: "Olá! Gostaria de confirmar minha presença no aniversário da Ana Paula.."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps/place/Tend%C3%AAncia+Festas/@-22.5328693,-43.2051912,18.58z/data=!4m6!3m5!1s0x9908528d4040cf:0x88399d66792a57db!8m2!3d-22.5325078!4d-43.2049252!16s%2Fg%2F11bbrpf4y3?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D", // URL completa do Google Maps
   contatoStudio: {
     numero: "+5588988692212", // WhatsApp do estúdio para o pop-up Info
     mensagem: "Olá! Vim atravez do convite da Ana Paula e gostaria conhecer os convites da *Premium Invites*."
