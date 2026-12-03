@@ -12,11 +12,11 @@ window.ALBUM_CONFIG = {
   bucketOriginais: "originais-eventos", // fotos originais PRIVADAS
 
   // EDITE O IDENTIFICADOR (igual ao da política SQL e exclusivo por cliente)
-  eventoId: "mariana-24-07-2027",
+  eventoId: "ana-paula-13-03-2027",
 
   // EDITE TEXTOS DESTE ÁLBUM
   evento: {
-    titulo: "Álbum da Mariana",
+    titulo: "Álbum da Ana Paula",
     subtitulo: "Meus XV anos",
     chamada: "Compartilhe seus momentos!"
   },
