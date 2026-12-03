@@ -131,7 +131,7 @@ window.CONFIG = {
 
   // 9. MÚSICA E VÍDEO
   midia: {
-    volume: 0.5,
+    volume: 0.4,
     videoMudo: true,  // recomendado: a trilha é a música acima, não o áudio do vídeo
     mostrarPularVideo: true
   },
