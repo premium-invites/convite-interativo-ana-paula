@@ -41,7 +41,7 @@ BEGIN
        AND length(trim(nome_convidado)) BETWEEN 1 AND 50
     )',
       'enviar_fotos_'||v_nome||'_teste', v_evento,
-      '^'||v_evento||'/framed/[^/]+[.]webp$',
+      '^'||v_evento||'/framed/[^/]+[.](webp|jpg|jpeg)$',
       '^'||v_evento||'/original/[^/]+[.](jpg|jpeg|png|webp|heic|heif)$');
   END IF;
 
@@ -51,9 +51,58 @@ BEGIN
        AND (storage.foldername(name))[1] = %L
        AND (storage.foldername(name))[2] IN (''framed'',''thumbs'')
        AND array_length(storage.foldername(name),1)=2
-       AND lower(storage.extension(name))=''webp''
+       AND lower(storage.extension(name)) IN (''webp'',''jpg'',''jpeg'')
     )', 'upload_molduradas_'||v_nome||'_teste', v_evento);
   END IF;
+
+  -- Atualiza as políticas antigas também: repetir o SQL não deixa WebP exclusivo.
+  EXECUTE format('ALTER POLICY %I ON public.fotos TO anon WITH CHECK (
+      evento_id=%L
+      AND arquivo ~ %L
+      AND arquivo_original ~ %L
+      AND length(trim(nome_convidado)) BETWEEN 1 AND 50
+  )','enviar_fotos_'||v_nome||'_teste',v_evento,
+     '^'||v_evento||'/framed/[^/]+[.](webp|jpg|jpeg)||v_nome||'_teste') THEN
+    EXECUTE format('CREATE POLICY %I ON storage.objects FOR INSERT TO anon WITH CHECK (
+       bucket_id = ''originais-eventos''
+       AND (storage.foldername(name))[1] = %L
+       AND (storage.foldername(name))[2] = ''original''
+       AND array_length(storage.foldername(name),1)=2
+       AND lower(storage.extension(name)) IN (''jpg'',''jpeg'',''png'',''webp'',''heic'',''heif'')
+    )', 'upload_originais_'||v_nome||'_teste', v_evento);
+  END IF;
+
+  RAISE NOTICE '4 politicas de teste verificadas/criadas para %', v_evento;
+END
+$album_premium$;
+
+-- Verifique em Database > Policies e Storage > Policies após executar.
+-- Para entregar a clientes reais: consulte documentacao/SEGURANCA.md.
+,
+     '^'||v_evento||'/original/[^/]+[.](jpg|jpeg|png|webp|heic|heif)||v_nome||'_teste') THEN
+    EXECUTE format('CREATE POLICY %I ON storage.objects FOR INSERT TO anon WITH CHECK (
+       bucket_id = ''originais-eventos''
+       AND (storage.foldername(name))[1] = %L
+       AND (storage.foldername(name))[2] = ''original''
+       AND array_length(storage.foldername(name),1)=2
+       AND lower(storage.extension(name)) IN (''jpg'',''jpeg'',''png'',''webp'',''heic'',''heif'')
+    )', 'upload_originais_'||v_nome||'_teste', v_evento);
+  END IF;
+
+  RAISE NOTICE '4 politicas de teste verificadas/criadas para %', v_evento;
+END
+$album_premium$;
+
+-- Verifique em Database > Policies e Storage > Policies após executar.
+-- Para entregar a clientes reais: consulte documentacao/SEGURANCA.md.
+);
+  EXECUTE format('ALTER POLICY %I ON storage.objects TO anon WITH CHECK (
+      bucket_id = ''fotos-eventos''
+      AND (storage.foldername(name))[1] = %L
+      AND (storage.foldername(name))[2] IN (''framed'',''thumbs'')
+      AND array_length(storage.foldername(name),1) = 2
+      AND lower(storage.extension(name)) IN (''webp'',''jpg'',''jpeg'')
+  )','upload_molduradas_'||v_nome||'_teste',v_evento);
 
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='storage' AND tablename='objects' AND policyname='upload_originais_'||v_nome||'_teste') THEN
     EXECUTE format('CREATE POLICY %I ON storage.objects FOR INSERT TO anon WITH CHECK (
