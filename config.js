@@ -17,20 +17,20 @@
    =========================================================================== */
 window.CONFIG = {
   // 1. IDENTIDADE DO EVENTO
-  nome: "Nome da Cliente",
+  nome: "Ana Paula",
   idade: "XV",
-  dataEvento: "2027-07-03T19:30:00-03:00", // ISO com fuso do local do evento
-  local: "Nome do espaço",
+  dataEvento: "2027-03-13T19:00:00-03:00", // ISO com fuso do local do evento
+  local: "Tendência Festas",
 
   // 2. CONTATOS E LINKS (substituir os exemplos, não reutilizar dados de clientes)
   whatsapp: {
-    numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
-    mensagem: "Olá! Gostaria de confirmar minha presença."
+    numero: "+5522992791114", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
+    mensagem: "Olá! Gostaria de confirmar minha presença no aniversário da Ana Paula."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps/place/Tend%C3%AAncia+Festas/@-22.5328693,-43.2051912,18.58z/data=!4m6!3m5!1s0x9908528d4040cf:0x88399d66792a57db!8m2!3d-22.5325078!4d-43.2049252!16s%2Fg%2F11bbrpf4y3?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D", // URL completa do Google Maps
   contatoStudio: {
-    numero: "", // WhatsApp do estúdio para o pop-up Info
-    mensagem: "Olá! Quero conhecer os convites da Premium Invites."
+    numero: "+55988692212", // WhatsApp do estúdio para o pop-up Info
+    mensagem: "Olá! Vim atravez do convite da Ana Paula e gostaria conhecer os convites da *Premium Invites*."
   },
   album: {
     ativo: false, // true APENAS quando o álbum tiver sido contratado
@@ -63,15 +63,15 @@ window.CONFIG = {
   // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
   funcionalidades: {
     carta: true,
-    video: false,       // requer assets/video.mp4
-    musica: false,      // requer assets/musica.m4a ou MP3 real (ver AUDIO-IPHONE.md)
+    video: true,       // requer assets/video.mp4
+    musica: true,      // requer assets/musica.m4a ou MP3 real (ver AUDIO-IPHONE.md)
     confirmar: true,
     localizacao: true,
     manual: true,
     dresscode: true,
     presentes: true,
     contagem: false,
-    pix: false
+    pix: true
   },
 
   // 5. ARQUIVOS DAS ARTES (troque-os preservando os nomes para facilitar)
@@ -124,7 +124,7 @@ window.CONFIG = {
 
   // 8. PIX (botão em tela de presentes ou na página principal)
   pix: {
-    chave: "", // somente se funcionalidade pix estiver ativa
+    chave: "24992221674", // somente se funcionalidade pix estiver ativa
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
