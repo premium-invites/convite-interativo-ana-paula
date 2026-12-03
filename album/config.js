@@ -16,7 +16,7 @@ window.ALBUM_CONFIG = {
 
   // EDITE TEXTOS DESTE ÁLBUM
   evento: {
-    titulo: "Álbum da Ana Paula",
+    titulo: "Álbum de Memórias | Ana Paula",
     subtitulo: "Meus XV anos",
     chamada: "Compartilhe seus momentos!"
   },
